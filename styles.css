@@ -81,3 +81,5 @@
 
 /* Final vertical correction: 26px included the label offset twice; align button with input center. */
 .location-swap-row>.swap-locations{margin:15px 0 0!important;}
+
+.vehicle-job-card{display:block;width:100%;text-align:left;color:inherit;background:#fff;border:1px solid var(--line);cursor:pointer;padding:15px;border-radius:9px;font:inherit}.vehicle-job-card:hover{border-color:#8ab2d7;box-shadow:0 2px 8px #1e568515}.vehicle-job-open{display:block;margin-top:12px;color:#286ba7;font-size:11px;font-weight:700}.vehicle-job-detail-modal{width:min(680px,calc(100vw - 28px))}.vehicle-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.vehicle-detail-grid>div{display:grid;gap:5px}.vehicle-detail-grid small{font-size:10px;color:#8994a3}.vehicle-detail-grid strong{font-size:13px;color:#25354a;overflow-wrap:anywhere}.vehicle-detail-map{height:260px;min-height:220px;border-radius:9px;overflow:hidden;background:#edf1f5;margin:18px 0}.vehicle-detail-map .address-map-pin{width:32px;height:42px}.vehicle-detail-map .address-map-pin svg{width:32px;height:42px}@media(max-width:560px){.vehicle-detail-grid{grid-template-columns:1fr}}
