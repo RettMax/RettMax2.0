@@ -63,3 +63,10 @@
 .location-swap-row>.address-field:last-child{grid-column:3!important;}
 .location-swap-row>.swap-locations{position:static!important;grid-column:2!important;grid-row:1!important;align-self:start!important;justify-self:center!important;margin:26px 0 0!important;transform:none!important;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;display:grid!important;place-items:center!important;z-index:5!important;}
 @media(max-width:650px){.location-swap-row{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;}.location-swap-row>.address-field:last-child{grid-column:3!important;}}
+
+
+/* Precise vertical alignment: the input begins below its label; keep the swap button on that input line. */
+.location-swap-row{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;column-gap:9px!important;align-items:start!important;}
+.location-swap-row>.address-field:first-child{grid-column:1!important;grid-row:1!important;}
+.location-swap-row>.address-field:last-child{grid-column:3!important;grid-row:1!important;}
+.location-swap-row>.swap-locations{position:absolute!important;left:50%!important;top:17px!important;transform:translateX(-50%)!important;width:38px!important;min-width:38px!important;height:38px!important;margin:0!important;padding:0!important;align-self:auto!important;justify-self:auto!important;display:grid!important;place-items:center!important;z-index:5!important;}
