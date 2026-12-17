@@ -28,7 +28,7 @@ jobs:
           // literal with quoted OR unquoted keys and double-quoted string values.
           const config = {};
           const body = raw.replace(/^\\s*\\{/, '').replace(/\\}\\s*$/, '');
-          const pairPattern = /(?:^|,)\\s*["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId)["']?\\s*:\s*"([^"]*)"\\s*(?=,|$)/g;
+          const pairPattern = /(?:^|,)\s*["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId)["']?\s*:\s*"([^"]*)"\s*(?=,|$)/g;
           let match;
           while ((match = pairPattern.exec(body)) !== null) config[match[1]] = match[2];
 
