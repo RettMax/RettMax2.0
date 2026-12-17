@@ -103,3 +103,10 @@ button.hold-job-action{display:flex!important;flex-direction:column!important;al
 button.hold-job-action .hold-label,button.hold-job-action .hold-subtext{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;margin:0!important;padding:0!important;text-align:center!important;white-space:normal!important;line-height:1.25!important;pointer-events:none!important;}
 button.hold-job-action .hold-label{font-size:13px!important;font-weight:800!important;}
 button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!important;opacity:.9!important;}
+
+/* Final mobile hold-button typography: clear title and instruction on separate lines. */
+#vehicle-detail-action{width:100%;display:flex;justify-content:stretch}
+#vehicle-detail-action .hold-job-action{box-sizing:border-box;width:100%;min-height:76px;padding:13px 18px;display:grid!important;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;row-gap:6px;border-radius:10px;font-family:inherit;text-align:center}
+#vehicle-detail-action .hold-job-action .hold-label{display:block;width:100%;margin:0;padding:0;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:.1px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#vehicle-detail-action .hold-job-action .hold-subtext{display:block;width:100%;margin:0;padding:0;font-size:10px;font-weight:600;line-height:1.2;letter-spacing:.2px;text-align:center;opacity:.88}
+#vehicle-detail-action .hold-job-action .hold-progress{grid-column:1;grid-row:1/3}
