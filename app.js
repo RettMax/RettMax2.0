@@ -1,74 +1,26 @@
-const initialVehicles=[
- {id:"ktw1",name:"KTW 1",status:"Im Einsatz",crew:"Max Muster / Tom Beispiel",device:"Online"},
- {id:"ktw2",name:"KTW 2",status:"Verfügbar",crew:"Lisa Beispiel / Jan Muster",device:"Online"},
- {id:"ktw3",name:"KTW 3",status:"Verfügbar",crew:"Nicht angemeldet",device:"Online"},
- {id:"ktw4",name:"KTW 4",status:"Pause",crew:"Nicht angemeldet",device:"Offline"}
-];
-const initialJobs=[
- {id:"RM-1042",reference:"Auftrag 1042",pickup:"Klinikum Innenstadt",destination:"Wohnanschrift",time:"08:15",vehicle:"ktw1",status:"unterwegs",note:"Bitte am Haupteingang melden."},
- {id:"RM-1043",reference:"Auftrag 1043",pickup:"Dialysezentrum Nord",destination:"Seniorenresidenz am Park",time:"09:00",vehicle:"",status:"offen",note:""},
- {id:"RM-1044",reference:"Auftrag 1044",pickup:"Wohnanschrift",destination:"MVZ West",time:"09:45",vehicle:"",status:"offen",note:""},
- {id:"RM-1041",reference:"Auftrag 1041",pickup:"Reha-Zentrum",destination:"Wohnanschrift",time:"07:20",vehicle:"ktw2",status:"abgeschlossen",note:""}
-];
-const state={vehicles:initialVehicles.map(v=>({...v})),jobs:initialJobs.map(j=>({...j})),selectedVehicle:"ktw1",crew:"Max Muster"};
-const $=s=>document.querySelector(s);
-const statusLabel={offen:"Offen",zugewiesen:"Zugewiesen",unterwegs:"Unterwegs",abgeschlossen:"Abgeschlossen"};
-function vehicleName(id){return state.vehicles.find(v=>v.id===id)?.name||"Nicht zugewiesen"}
-function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+import {collection,doc,getDocs,addDoc,updateDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {db,connectFirebase} from "./firebase.js";
+const company="demo-company",vehiclesRef=collection(db,"companies",company,"vehicles"),jobsRef=collection(db,"companies",company,"transports");
+const seedVehicles=[{id:"ktw1",name:"KTW 1",status:"Im Einsatz",crew:"Max Muster / Tom Beispiel",device:"Online"},{id:"ktw2",name:"KTW 2",status:"Verfügbar",crew:"Lisa Beispiel / Jan Muster",device:"Online"},{id:"ktw3",name:"KTW 3",status:"Verfügbar",crew:"Nicht angemeldet",device:"Online"},{id:"ktw4",name:"KTW 4",status:"Pause",crew:"Nicht angemeldet",device:"Offline"}];
+const seedJobs=[{reference:"Auftrag 1042",pickup:"Klinikum Innenstadt",destination:"Wohnanschrift",time:"08:15",vehicle:"ktw1",status:"unterwegs",note:"Bitte am Haupteingang melden."},{reference:"Auftrag 1043",pickup:"Dialysezentrum Nord",destination:"Seniorenresidenz am Park",time:"09:00",vehicle:"",status:"offen",note:""},{reference:"Auftrag 1044",pickup:"Wohnanschrift",destination:"MVZ West",time:"09:45",vehicle:"",status:"offen",note:""},{reference:"Auftrag 1041",pickup:"Reha-Zentrum",destination:"Wohnanschrift",time:"07:20",vehicle:"ktw2",status:"abgeschlossen",note:""}];
+const state={vehicles:[],jobs:[],selectedVehicle:"ktw1",crew:"Max Muster",ready:false},$=s=>document.querySelector(s),labels={offen:"Offen",zugewiesen:"Zugewiesen",unterwegs:"Unterwegs",abgeschlossen:"Abgeschlossen"};
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(s){const e=$("#toast");e.textContent=s;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),3000)}
+function connection(s,ok=false){const e=$("#connection-status");if(e){e.innerHTML="<i></i> "+s;e.classList.toggle("is-connected",ok);e.classList.toggle("is-error",!ok)}}
+function vname(id){return state.vehicles.find(v=>v.id===id)?.name||"Nicht zugewiesen"}
 function render(){
- const active=state.jobs.filter(j=>["zugewiesen","unterwegs"].includes(j.status)).length;
- $("#stat-total").textContent=state.vehicles.length;
- $("#stat-ready").textContent=state.vehicles.filter(v=>v.status==="Verfügbar").length;
- $("#stat-active").textContent=active;
- $("#stat-open").textContent=state.jobs.filter(j=>j.status==="offen").length;
- $("#vehicle-list").innerHTML=state.vehicles.map(v=>{const assigned=state.jobs.find(j=>j.vehicle===v.id&&["zugewiesen","unterwegs"].includes(j.status));return `<div class="vehicle-card"><div class="vehicle-icon">▣</div><div class="vehicle-details"><strong>${v.name}</strong><small>${assigned?assigned.reference+" · "+assigned.destination:v.crew}</small></div><span class="status ${v.status==="Verfügbar"?"verfuegbar":v.status==="Im Einsatz"?"im-einsatz":"pause"}">${v.status}</span></div>`}).join("");
- const openJobs=state.jobs.filter(j=>j.status!=="abgeschlossen").slice(0,4);
- $("#dispatch-jobs").innerHTML=openJobs.length?openJobs.map(j=>`<div class="dispatch-card"><div class="dispatch-top"><strong>${j.reference}</strong><span class="status ${j.status}">${statusLabel[j.status]}</span></div><div class="dispatch-route">${j.pickup} → ${j.destination}</div><div class="dispatch-meta">${j.time} Uhr · ${vehicleName(j.vehicle)}</div></div>`).join(""):'<div class="empty">Keine offenen Aufträge.</div>';
+ $("#stat-total").textContent=state.vehicles.length;$("#stat-ready").textContent=state.vehicles.filter(v=>v.status==="Verfügbar").length;$("#stat-active").textContent=state.jobs.filter(j=>["zugewiesen","unterwegs"].includes(j.status)).length;$("#stat-open").textContent=state.jobs.filter(j=>j.status==="offen").length;
+ $("#vehicle-list").innerHTML=state.vehicles.map(v=>{const j=state.jobs.find(x=>x.vehicle===v.id&&["zugewiesen","unterwegs"].includes(x.status)),cl=v.status==="Verfügbar"?"verfuegbar":v.status==="Im Einsatz"?"im-einsatz":"pause";return '<div class="vehicle-card"><div class="vehicle-icon">▣</div><div class="vehicle-details"><strong>'+safe(v.name)+'</strong><small>'+safe(j?j.reference+" · "+j.destination:v.crew)+'</small></div><span class="status '+cl+'">'+safe(v.status)+'</span></div>'}).join("");
+ const open=state.jobs.filter(j=>j.status!=="abgeschlossen").slice(0,4);$("#dispatch-jobs").innerHTML=open.length?open.map(j=>'<div class="dispatch-card"><div class="dispatch-top"><strong>'+safe(j.reference)+'</strong><span class="status '+j.status+'">'+labels[j.status]+'</span></div><div class="dispatch-route">'+safe(j.pickup)+' → '+safe(j.destination)+'</div><div class="dispatch-meta">'+safe(j.time)+' Uhr · '+safe(vname(j.vehicle))+'</div></div>').join(""):'<div class="empty">Keine offenen Aufträge.</div>';
  renderTable();renderVehicle();
 }
-function renderTable(){
- const q=$("#job-search").value.toLowerCase(),filter=$("#job-filter").value;
- const jobs=state.jobs.filter(j=>(filter==="all"||j.status===filter)&&[j.id,j.reference,j.pickup,j.destination,vehicleName(j.vehicle)].join(" ").toLowerCase().includes(q));
- $("#jobs-table").innerHTML=jobs.length?jobs.map(j=>`<tr><td>${j.reference}<br><small style="color:#98a2af;font-weight:400">${j.id}</small></td><td>${j.pickup}</td><td>${j.destination}</td><td>${vehicleName(j.vehicle)}</td><td><span class="status ${j.status}">${statusLabel[j.status]}</span></td><td><button class="row-action" data-job="${j.id}">Details</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">Keine passenden Transporte gefunden.</td></tr>';
-}
-function renderVehicle(){
- const v=state.vehicles.find(x=>x.id===state.selectedVehicle);
- $("#selected-vehicle-name").textContent=v.name;$("#selected-vehicle-meta").textContent="Demo-Unternehmen · Fahrzeuggerät "+v.device;
- $("#crew-one").textContent=state.crew;
- const jobs=state.jobs.filter(j=>j.vehicle===v.id&&j.status!=="abgeschlossen");
- $("#vehicle-job-count").textContent=jobs.length+" Aufträge";
- $("#vehicle-jobs").innerHTML=jobs.length?jobs.map(j=>`<article class="vehicle-job"><div class="dispatch-top"><h3>${j.reference}</h3><span class="status ${j.status}">${statusLabel[j.status]}</span></div><div class="route"><strong>Abholung:</strong> ${j.pickup}<br><strong>Ziel:</strong> ${j.destination}<br><strong>Abholzeit:</strong> ${j.time} Uhr</div>${j.note?`<div class="note">${escapeHtml(j.note)}</div>`:""}<div class="job-actions">${j.status==="zugewiesen"?`<button class="primary-btn" data-action="start" data-job="${j.id}">Fahrt beginnen</button>`:""}${j.status==="unterwegs"?`<button class="primary-btn" data-action="finish" data-job="${j.id}">Fahrt abschließen</button>`:""}<button class="secondary-btn" data-action="detail" data-job="${j.id}">Auftragsdetails</button></div></article>`).join(""):'<div class="panel empty">Diesem Fahrzeug sind aktuell keine offenen Transporte zugewiesen.</div>';
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function switchPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$("#crumb").textContent=page==="leitstelle"?"Leitstelle":"Fahrzeugansicht";document.title="RettMax 2.0 – "+(page==="leitstelle"?"Leitstelle":"Transport")}
-$("#new-job-btn").addEventListener("click",()=>$("#job-dialog").showModal());
-$("#close-dialog").addEventListener("click",()=>$("#job-dialog").close());
-$("#cancel-dialog").addEventListener("click",()=>$("#job-dialog").close());
-function populateVehicleSelects(){
- const opts=state.vehicles.map(v=>`<option value="${v.id}">${v.name}</option>`).join("");
- $("#vehicle-select").innerHTML=opts;$("#vehicle-select").value=state.selectedVehicle;
- $("#assign-vehicle").innerHTML='<option value="">Noch nicht zuweisen</option>'+opts;
-}
-$("#job-form").addEventListener("submit",e=>{
- e.preventDefault();const data=new FormData(e.currentTarget),vehicle=data.get("vehicle");
- const job={id:"RM-"+(1045+state.jobs.length),reference:String(data.get("reference")).trim(),pickup:String(data.get("pickup")).trim(),destination:String(data.get("destination")).trim(),time:data.get("time"),vehicle,status:vehicle?"zugewiesen":"offen",note:String(data.get("note")).trim()};
- state.jobs.unshift(job);
- if(vehicle){const v=state.vehicles.find(x=>x.id===vehicle);if(v)v.status="Im Einsatz"}
- e.currentTarget.reset();$("#job-dialog").close();render();toast(vehicle?"Transport erstellt und dem Fahrzeug zugewiesen.":"Transport erstellt. Noch keinem Fahrzeug zugewiesen.");
-});
-$("#vehicle-select").addEventListener("change",e=>{state.selectedVehicle=e.target.value;state.crew="Max Muster";renderVehicle()});
-$("#crew-toggle").addEventListener("click",()=>{state.crew=state.crew==="Max Muster"?"Lisa Beispiel":"Max Muster";renderVehicle();toast("Demo-Besatzung gewechselt.")});
-$("#job-search").addEventListener("input",renderTable);$("#job-filter").addEventListener("change",renderTable);
-$("#show-all-jobs").addEventListener("click",()=>{$("#job-filter").value="all";$("#job-search").value="";renderTable();$("#job-search").focus()});
-document.addEventListener("click",e=>{
- const action=e.target.closest("[data-action]");if(action){const j=state.jobs.find(x=>x.id===action.dataset.job);if(!j)return;
-  if(action.dataset.action==="start"){j.status="unterwegs";toast(j.reference+" gestartet.");}
-  else if(action.dataset.action==="finish"){j.status="abgeschlossen";const v=state.vehicles.find(x=>x.id===j.vehicle);if(v)v.status="Verfügbar";toast(j.reference+" abgeschlossen.");}
-  else toast(j.reference+": "+j.pickup+" → "+j.destination);
-  render();return;
- }
- const detail=e.target.closest("[data-job]");if(detail&&!detail.dataset.action){const j=state.jobs.find(x=>x.id===detail.dataset.job);if(j)toast(j.reference+": "+j.pickup+" → "+j.destination+" · "+statusLabel[j.status]);}
-});
-populateVehicleSelects();render();
-const route=location.pathname.split("/").filter(Boolean).pop();
-switchPage(route==="transport"?"transport":"leitstelle");
+function renderTable(){const q=$("#job-search").value.toLowerCase(),f=$("#job-filter").value,a=state.jobs.filter(j=>(f==="all"||j.status===f)&&[j.id,j.reference,j.pickup,j.destination,vname(j.vehicle)].join(" ").toLowerCase().includes(q));$("#jobs-table").innerHTML=a.length?a.map(j=>'<tr><td>'+safe(j.reference)+'<br><small style="color:#98a2af;font-weight:400">'+safe(j.id)+'</small></td><td>'+safe(j.pickup)+'</td><td>'+safe(j.destination)+'</td><td>'+safe(vname(j.vehicle))+'</td><td><span class="status '+j.status+'">'+labels[j.status]+'</span></td><td><button class="row-action" data-job="'+safe(j.id)+'">Details</button></td></tr>').join(""):'<tr><td colspan="6" class="empty">Keine passenden Transporte gefunden.</td></tr>'}
+function renderVehicle(){const v=state.vehicles.find(x=>x.id===state.selectedVehicle);if(!v)return;$("#selected-vehicle-name").textContent=v.name;$("#selected-vehicle-meta").textContent="Demo-Unternehmen · Fahrzeuggerät "+(v.device||"Online");$("#crew-one").textContent=state.crew;const a=state.jobs.filter(j=>j.vehicle===v.id&&j.status!=="abgeschlossen");$("#vehicle-job-count").textContent=a.length+" Aufträge";$("#vehicle-jobs").innerHTML=a.length?a.map(j=>'<article class="vehicle-job"><div class="dispatch-top"><h3>'+safe(j.reference)+'</h3><span class="status '+j.status+'">'+labels[j.status]+'</span></div><div class="route"><strong>Abholung:</strong> '+safe(j.pickup)+'<br><strong>Ziel:</strong> '+safe(j.destination)+'<br><strong>Abholzeit:</strong> '+safe(j.time)+' Uhr</div>'+(j.note?'<div class="note">'+safe(j.note)+'</div>':"")+'<div class="job-actions">'+(j.status==="zugewiesen"?'<button class="primary-btn" data-action="start" data-job="'+safe(j.id)+'">Fahrt beginnen</button>':"")+(j.status==="unterwegs"?'<button class="primary-btn" data-action="finish" data-job="'+safe(j.id)+'">Fahrt abschließen</button>':"")+'<button class="secondary-btn" data-action="detail" data-job="'+safe(j.id)+'">Auftragsdetails</button></div></article>').join(""):'<div class="panel empty">Diesem Fahrzeug sind aktuell keine offenen Transporte zugewiesen.</div>'}
+function populate(){const o=state.vehicles.map(v=>'<option value="'+safe(v.id)+'">'+safe(v.name)+'</option>').join("");if(!state.vehicles.some(v=>v.id===state.selectedVehicle))state.selectedVehicle=state.vehicles[0]?.id||"";$("#vehicle-select").innerHTML=o;$("#vehicle-select").value=state.selectedVehicle;$("#assign-vehicle").innerHTML='<option value="">Noch nicht zuweisen</option>'+o}
+function switchPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));$("#crumb").textContent=p==="leitstelle"?"Leitstelle":"Fahrzeugansicht";document.title="RettMax 2.0 – "+(p==="leitstelle"?"Leitstelle":"Transport")}
+$("#new-job-btn").addEventListener("click",()=>$("#job-dialog").showModal());$("#close-dialog").addEventListener("click",()=>$("#job-dialog").close());$("#cancel-dialog").addEventListener("click",()=>$("#job-dialog").close());
+$("#job-form").addEventListener("submit",async e=>{e.preventDefault();if(!state.ready)return toast("Firebase ist noch nicht verbunden.");const d=new FormData(e.currentTarget),vehicle=d.get("vehicle");try{await addDoc(jobsRef,{reference:String(d.get("reference")).trim(),pickup:String(d.get("pickup")).trim(),destination:String(d.get("destination")).trim(),time:d.get("time"),vehicle,status:vehicle?"zugewiesen":"offen",note:String(d.get("note")).trim(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});if(vehicle){const v=state.vehicles.find(x=>x.id===vehicle);if(v?.firestoreId)await updateDoc(doc(vehiclesRef,v.firestoreId),{status:"Im Einsatz",updatedAt:serverTimestamp()})}e.currentTarget.reset();$("#job-dialog").close();toast("Transport in Firestore gespeichert.")}catch(err){console.error(err);toast("Speichern fehlgeschlagen: "+err.message)}});
+$("#vehicle-select").addEventListener("change",e=>{state.selectedVehicle=e.target.value;state.crew="Max Muster";renderVehicle()});$("#crew-toggle").addEventListener("click",()=>{state.crew=state.crew==="Max Muster"?"Lisa Beispiel":"Max Muster";renderVehicle();toast("Demo-Besatzung gewechselt.")});$("#job-search").addEventListener("input",renderTable);$("#job-filter").addEventListener("change",renderTable);$("#show-all-jobs").addEventListener("click",()=>{$("#job-filter").value="all";$("#job-search").value="";renderTable();$("#job-search").focus()});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-action]");if(b){const j=state.jobs.find(x=>x.id===b.dataset.job);if(!j)return;if(b.dataset.action==="detail")return toast(j.reference+": "+j.pickup+" → "+j.destination);const status=b.dataset.action==="start"?"unterwegs":"abgeschlossen";try{await updateDoc(doc(jobsRef,j.id),{status,updatedAt:serverTimestamp()});if(status==="abgeschlossen"&&j.vehicle){const v=state.vehicles.find(x=>x.id===j.vehicle);if(v?.firestoreId)await updateDoc(doc(vehiclesRef,v.firestoreId),{status:"Verfügbar",updatedAt:serverTimestamp()})}toast(j.reference+(status==="unterwegs"?" gestartet.":" abgeschlossen."))}catch(err){console.error(err);toast("Statusänderung fehlgeschlagen: "+err.message)}}else{const d=e.target.closest("[data-job]");if(d){const j=state.jobs.find(x=>x.id===d.dataset.job);if(j)toast(j.reference+": "+j.pickup+" → "+j.destination)}}});
+switchPage(location.pathname.split("/").filter(Boolean).pop()==="transport"?"transport":"leitstelle");connection("Firebase wird verbunden");
+try{await connectFirebase();const [vs,js]=await Promise.all([getDocs(vehiclesRef),getDocs(jobsRef)]);if(vs.empty)for(const v of seedVehicles)await addDoc(vehiclesRef,{...v,createdAt:serverTimestamp()});if(js.empty)for(const j of seedJobs)await addDoc(jobsRef,{...j,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});state.ready=true;connection("Firebase verbunden",true);onSnapshot(vehiclesRef,s=>{state.vehicles=s.docs.map(d=>({...d.data(),id:d.data().id||d.id,firestoreId:d.id}));populate();render()},e=>{console.error(e);connection("Datenbankfehler");toast("Fahrzeugdaten konnten nicht geladen werden.")});onSnapshot(jobsRef,s=>{state.jobs=s.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{console.error(e);connection("Datenbankfehler");toast("Transportdaten konnten nicht geladen werden.")})}catch(err){console.error(err);connection("Verbindung fehlgeschlagen");toast("Firebase nicht erreichbar. Prüfe Config, Auth und Firestore-Regeln.")}
