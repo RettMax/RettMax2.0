@@ -40,8 +40,7 @@ function renderVehicle(){
  $("#vehicle-jobs").innerHTML=jobs.length?jobs.map(j=>`<article class="vehicle-job"><div class="dispatch-top"><h3>${j.reference}</h3><span class="status ${j.status}">${statusLabel[j.status]}</span></div><div class="route"><strong>Abholung:</strong> ${j.pickup}<br><strong>Ziel:</strong> ${j.destination}<br><strong>Abholzeit:</strong> ${j.time} Uhr</div>${j.note?`<div class="note">${escapeHtml(j.note)}</div>`:""}<div class="job-actions">${j.status==="zugewiesen"?`<button class="primary-btn" data-action="start" data-job="${j.id}">Fahrt beginnen</button>`:""}${j.status==="unterwegs"?`<button class="primary-btn" data-action="finish" data-job="${j.id}">Fahrt abschließen</button>`:""}<button class="secondary-btn" data-action="detail" data-job="${j.id}">Auftragsdetails</button></div></article>`).join(""):'<div class="panel empty">Diesem Fahrzeug sind aktuell keine offenen Transporte zugewiesen.</div>';
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function switchPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#crumb").textContent=page==="leitstelle"?"Leitstelle":"Fahrzeugansicht";window.location.hash=page}
-document.querySelectorAll(".nav-link").forEach(b=>b.addEventListener("click",()=>switchPage(b.dataset.page)));
+function switchPage(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));$("#crumb").textContent=page==="leitstelle"?"Leitstelle":"Fahrzeugansicht";document.title="RettMax 2.0 – "+(page==="leitstelle"?"Leitstelle":"Transport")}
 $("#new-job-btn").addEventListener("click",()=>$("#job-dialog").showModal());
 $("#close-dialog").addEventListener("click",()=>$("#job-dialog").close());
 $("#cancel-dialog").addEventListener("click",()=>$("#job-dialog").close());
@@ -71,4 +70,5 @@ document.addEventListener("click",e=>{
  const detail=e.target.closest("[data-job]");if(detail&&!detail.dataset.action){const j=state.jobs.find(x=>x.id===detail.dataset.job);if(j)toast(j.reference+": "+j.pickup+" → "+j.destination+" · "+statusLabel[j.status]);}
 });
 populateVehicleSelects();render();
-if(location.hash==="#transport")switchPage("transport");
+const route=location.pathname.split("/").filter(Boolean).pop();
+switchPage(route==="transport"?"transport":"leitstelle");
