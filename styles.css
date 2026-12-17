@@ -50,7 +50,7 @@
 .location-swap-row{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;align-items:start!important;column-gap:9px!important;}
 .location-swap-row>.address-field{min-width:0!important;align-self:start!important;}
 .location-swap-row>.swap-locations{position:absolute!important;left:50%!important;top:26px!important;transform:translateX(-50%)!important;align-self:auto!important;margin:0!important;width:38px!important;height:38px!important;padding:0!important;z-index:40!important;display:grid!important;place-items:center!important;}
-.address-map-pin{position:relative!important;z-index:30!important;width:36px!important;height:46px!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))!important;pointer-events:none!important;}
+.address-map-pin{z-index:30!important;width:36px!important;height:46px!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))!important;pointer-events:none!important;}
 .address-map-pin svg{display:block!important;width:100%!important;height:100%!important;}
 .maplibregl-marker{z-index:30!important;}
 @media(max-width:650px){.location-swap-row{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;}.location-swap-row>.address-field:last-child{grid-column:auto!important;}}
