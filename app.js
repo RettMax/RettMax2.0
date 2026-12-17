@@ -22,5 +22,25 @@ $("#new-job-btn").addEventListener("click",()=>$("#job-dialog").showModal());$("
 $("#job-form").addEventListener("submit",async e=>{e.preventDefault();if(!state.ready)return toast("Firebase ist noch nicht verbunden.");const d=new FormData(e.currentTarget),vehicle=d.get("vehicle");try{await addDoc(jobsRef,{reference:String(d.get("reference")).trim(),pickup:String(d.get("pickup")).trim(),destination:String(d.get("destination")).trim(),time:d.get("time"),vehicle,status:vehicle?"zugewiesen":"offen",note:String(d.get("note")).trim(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});if(vehicle){const v=state.vehicles.find(x=>x.id===vehicle);if(v?.firestoreId)await updateDoc(doc(vehiclesRef,v.firestoreId),{status:"Im Einsatz",updatedAt:serverTimestamp()})}e.currentTarget.reset();$("#job-dialog").close();toast("Transport in Firestore gespeichert.")}catch(err){console.error(err);toast("Speichern fehlgeschlagen: "+err.message)}});
 $("#vehicle-select").addEventListener("change",e=>{state.selectedVehicle=e.target.value;state.crew="Max Muster";renderVehicle()});$("#crew-toggle").addEventListener("click",()=>{state.crew=state.crew==="Max Muster"?"Lisa Beispiel":"Max Muster";renderVehicle();toast("Demo-Besatzung gewechselt.")});$("#job-search").addEventListener("input",renderTable);$("#job-filter").addEventListener("change",renderTable);$("#show-all-jobs").addEventListener("click",()=>{$("#job-filter").value="all";$("#job-search").value="";renderTable();$("#job-search").focus()});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-action]");if(b){const j=state.jobs.find(x=>x.id===b.dataset.job);if(!j)return;if(b.dataset.action==="detail")return toast(j.reference+": "+j.pickup+" → "+j.destination);const status=b.dataset.action==="start"?"unterwegs":"abgeschlossen";try{await updateDoc(doc(jobsRef,j.id),{status,updatedAt:serverTimestamp()});if(status==="abgeschlossen"&&j.vehicle){const v=state.vehicles.find(x=>x.id===j.vehicle);if(v?.firestoreId)await updateDoc(doc(vehiclesRef,v.firestoreId),{status:"Verfügbar",updatedAt:serverTimestamp()})}toast(j.reference+(status==="unterwegs"?" gestartet.":" abgeschlossen."))}catch(err){console.error(err);toast("Statusänderung fehlgeschlagen: "+err.message)}}else{const d=e.target.closest("[data-job]");if(d){const j=state.jobs.find(x=>x.id===d.dataset.job);if(j)toast(j.reference+": "+j.pickup+" → "+j.destination)}}});
-switchPage(location.pathname.split("/").filter(Boolean).pop()==="transport"?"transport":"leitstelle");connection("Firebase wird verbunden");
-try{await connectFirebase();const [vs,js]=await Promise.all([getDocs(vehiclesRef),getDocs(jobsRef)]);if(vs.empty)for(const v of seedVehicles)await addDoc(vehiclesRef,{...v,createdAt:serverTimestamp()});if(js.empty)for(const j of seedJobs)await addDoc(jobsRef,{...j,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});state.ready=true;connection("Firebase verbunden",true);onSnapshot(vehiclesRef,s=>{state.vehicles=s.docs.map(d=>({...d.data(),id:d.data().id||d.id,firestoreId:d.id}));populate();render()},e=>{console.error(e);connection("Datenbankfehler");toast("Fahrzeugdaten konnten nicht geladen werden.")});onSnapshot(jobsRef,s=>{state.jobs=s.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{console.error(e);connection("Datenbankfehler");toast("Transportdaten konnten nicht geladen werden.")})}catch(err){console.error(err);connection("Verbindung fehlgeschlagen");toast("Firebase nicht erreichbar. Prüfe Config, Auth und Firestore-Regeln.")}
+switchPage(location.pathname.split("/").filter(Boolean).pop()==="transport"?"transport":"leitstelle");
+connection("Firebase wird verbunden");
+let firebaseStage="Firebase initialisieren";
+try {
+  firebaseStage="Anonyme Anmeldung";
+  await connectFirebase();
+  firebaseStage="Firestore lesen";
+  const [vs,js]=await Promise.all([getDocs(vehiclesRef),getDocs(jobsRef)]);
+  firebaseStage="Demo-Daten anlegen";
+  if(vs.empty)for(const v of seedVehicles)await addDoc(vehiclesRef,{...v,createdAt:serverTimestamp()});
+  if(js.empty)for(const j of seedJobs)await addDoc(jobsRef,{...j,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  state.ready=true;
+  connection("Firebase verbunden",true);
+  firebaseStage="Echtzeit-Synchronisierung";
+  onSnapshot(vehiclesRef,s=>{state.vehicles=s.docs.map(d=>({...d.data(),id:d.data().id||d.id,firestoreId:d.id}));populate();render()},e=>{console.error("Vehicle listener:",e);connection("Fahrzeugdaten: "+(e.code||e.message));toast("Fahrzeugdaten: "+(e.code||e.message));});
+  onSnapshot(jobsRef,s=>{state.jobs=s.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{console.error("Transport listener:",e);connection("Transportdaten: "+(e.code||e.message));toast("Transportdaten: "+(e.code||e.message));});
+} catch(err) {
+  console.error("RettMax Firebase error at "+firebaseStage,err);
+  const detail=(err.code||err.message||"Unbekannter Fehler").toString().slice(0,150);
+  connection(firebaseStage+" fehlgeschlagen");
+  toast(firebaseStage+": "+detail);
+}
