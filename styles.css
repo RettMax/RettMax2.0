@@ -54,3 +54,12 @@
 .address-map-pin svg{display:block!important;width:100%!important;height:100%!important;}
 .maplibregl-marker{z-index:30!important;}
 @media(max-width:650px){.location-swap-row{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;}.location-swap-row>.address-field:last-child{grid-column:auto!important;}}
+
+
+/* Final compact-dialog layout: reserve a real middle grid track for the swap button. */
+.location-swap-row{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;column-gap:9px!important;row-gap:0!important;}
+.location-swap-row>.address-field{grid-row:1!important;min-width:0!important;width:100%!important;align-self:start!important;}
+.location-swap-row>.address-field:first-child{grid-column:1!important;}
+.location-swap-row>.address-field:last-child{grid-column:3!important;}
+.location-swap-row>.swap-locations{position:static!important;grid-column:2!important;grid-row:1!important;align-self:start!important;justify-self:center!important;margin:26px 0 0!important;transform:none!important;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;display:grid!important;place-items:center!important;z-index:5!important;}
+@media(max-width:650px){.location-swap-row{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr)!important;}.location-swap-row>.address-field:last-child{grid-column:3!important;}}
