@@ -26,7 +26,7 @@ jobs:
           for (const key of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']) {
             if (!config[key]) throw new Error('FIREBASE_API missing ' + key);
           }
-          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(config) + ';\\n');
+          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(config) + ';\n');
           NODE
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
