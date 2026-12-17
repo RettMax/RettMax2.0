@@ -14,17 +14,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - name: Generate Firebase config
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Generate Firebase configuration
         env:
           FIREBASE_API: ${{ secrets.FIREBASE_API }}
         run: |
+          set -euo pipefail
+          test -n "$FIREBASE_API" || { echo 'FIREBASE_API secret is missing'; exit 1; }
           node <<'NODE'
           const fs = require('fs');
-          const raw = (process.env.FIREBASE_API || '').trim();
-          if (!raw) throw new Error('Missing GitHub secret FIREBASE_API');
-
-          // Accept JSON or a JavaScript-style Firebase config object.
+          const raw = process.env.FIREBASE_API.trim();
           let config = {};
           try {
             const normalized = raw
@@ -40,14 +40,17 @@ jobs:
             let match;
             while ((match = pairPattern.exec(body)) !== null) config[match[1]] = match[2];
           }
-
           for (const key of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']) {
-            if (!config[key]) throw new Error('FIREBASE_API is malformed or missing ' + key + '. Store the Firebase config object as JSON or a JavaScript object literal.');
+            if (!config[key]) throw new Error('FIREBASE_API is malformed or missing ' + key);
           }
-          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(config) + ';\n');
+          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(config) + ';' + String.fromCharCode(10));
           NODE
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          test -s firebase-config.js
+          node --check firebase-config.js
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: .
   deploy:
@@ -57,5 +60,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
