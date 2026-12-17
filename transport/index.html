@@ -71,6 +71,21 @@
       <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Auftrag anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
       
       <div class="form-row location-swap-row"><div class="address-field"><label>Abholort<input id="job-pickup" data-address-input="pickup" name="pickup" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="pickup"></div><div class="address-map" data-map="pickup" aria-label="Karten-Vorschau Abholort"></div></div><button type="button" id="swap-locations" class="swap-locations" aria-label="Abholort und Zielort tauschen" title="Abholort und Zielort tauschen">↕</button><div class="address-field"><label>Zielort<input id="job-destination" data-address-input="destination" name="destination" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="destination"></div><div class="address-map" data-map="destination" aria-label="Karten-Vorschau Zielort"></div></div></div>
+      <label>Transportart
+        <select name="transportType" id="transport-type" required>
+          <option value="liegend">Liegend</option>
+          <option value="sitzend">Sitzend</option>
+          <option value="custom">Andere Transportart …</option>
+        </select>
+      </label>
+      <label id="transport-custom-wrap" hidden>Eigene Transportart
+        <input name="transportCustom" id="transport-custom" maxlength="80" placeholder="Transportart eingeben …">
+      </label>
+      <fieldset class="job-options">
+        <legend>Zusätzliche Anforderungen</legend>
+        <label><input type="checkbox" name="oxygen" value="true"> Sauerstoff</label>
+        <label><input type="checkbox" name="companion" value="true"> Begleitperson</label>
+      </fieldset>
       <label>Abholzeit<input name="time" type="time" value="09:30" required></label>
       <label>Interne Notiz <span class="optional">(optional, nur Demo – keine Gesundheitsdaten)</span><textarea name="note" rows="2" maxlength="240" placeholder="Organisatorische Hinweise"></textarea></label>
       <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Abbrechen</button><button type="submit" class="primary-btn">Auftrag erstellen</button></div>
