@@ -25,3 +25,9 @@
 .location-swap-row .swap-locations{align-self:center;margin:0!important;height:38px}
 .auto-reference-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:0 0 14px;border:1px dashed #d5dee8;border-radius:7px;background:#f8fafc;color:#526176;font-size:11px}
 .auto-reference-note span{color:#758195;font-weight:400}
+
+
+/* Keep the swap button centered on the address input row. */
+.location-swap-row{align-items:stretch!important}
+.location-swap-row .address-field{align-self:stretch}
+.location-swap-row .swap-locations{align-self:center!important;margin:0!important;height:38px;transform:translateY(-1px)}

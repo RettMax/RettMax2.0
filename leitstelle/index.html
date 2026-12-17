@@ -72,7 +72,7 @@
   <dialog id="job-dialog" class="modal">
     <form id="job-form" method="dialog">
       <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Auftrag anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
-      <div class="auto-reference-note"><strong>Auftragsnummer</strong><span>Wird automatisch vergeben</span></div>
+      
       <div class="form-row location-swap-row"><div class="address-field"><label>Abholort<input id="job-pickup" data-address-input="pickup" name="pickup" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="pickup"></div><div class="address-map" data-map="pickup" aria-label="Karten-Vorschau Abholort"></div></div><button type="button" id="swap-locations" class="swap-locations" aria-label="Abholort und Zielort tauschen" title="Abholort und Zielort tauschen">↕</button><div class="address-field"><label>Zielort<input id="job-destination" data-address-input="destination" name="destination" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="destination"></div><div class="address-map" data-map="destination" aria-label="Karten-Vorschau Zielort"></div></div></div>
       <label>Abholzeit<input name="time" type="time" value="09:30" required></label>
       <label>Interne Notiz <span class="optional">(optional, nur Demo – keine Gesundheitsdaten)</span><textarea name="note" rows="2" maxlength="240" placeholder="Organisatorische Hinweise"></textarea></label>
@@ -81,6 +81,6 @@
   </dialog>
   <dialog id="detail-dialog" class="modal detail-modal"><div class="detail-content"><div class="modal-heading"><div><p class="eyebrow">AUFTRAGSDETAILS</p><h2 id="detail-reference">Auftrag</h2></div><button type="button" class="close-btn" id="close-detail" aria-label="Schließen">×</button></div><div class="detail-route" id="detail-route"></div><div class="detail-facts"><div><small>Abholzeit</small><strong id="detail-time"></strong></div><div><small>Aktuelles Fahrzeug</small><strong id="detail-vehicle"></strong></div></div><div class="detail-note" id="detail-note"></div><label class="dispatch-label">Fahrzeug für diesen Auftrag auswählen<select id="dispatch-select"><option value="">Fahrzeug auswählen …</option></select></label><p class="hold-hint">Zum Senden den Button etwa 1,3 Sekunden gedrückt halten.</p><button id="hold-dispatch" class="hold-dispatch" disabled><span class="hold-progress"></span><span class="hold-label">Fahrzeug auswählen</span></button><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-detail">Schließen</button></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="../app.js?v=googlemaps-1"></script>
+  <script type="module" src="../app.js?v=maptiler-2"></script>
 </body>
 </html>

@@ -69,7 +69,7 @@
   <dialog id="job-dialog" class="modal">
     <form id="job-form" method="dialog">
       <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Auftrag anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
-      <div class="auto-reference-note"><strong>Auftragsnummer</strong><span>Wird automatisch vergeben</span></div>
+      
       <div class="form-row location-swap-row"><div class="address-field"><label>Abholort<input id="job-pickup" data-address-input="pickup" name="pickup" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="pickup"></div><div class="address-map" data-map="pickup" aria-label="Karten-Vorschau Abholort"></div></div><button type="button" id="swap-locations" class="swap-locations" aria-label="Abholort und Zielort tauschen" title="Abholort und Zielort tauschen">↕</button><div class="address-field"><label>Zielort<input id="job-destination" data-address-input="destination" name="destination" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="destination"></div><div class="address-map" data-map="destination" aria-label="Karten-Vorschau Zielort"></div></div></div>
       <label>Abholzeit<input name="time" type="time" value="09:30" required></label>
       <label>Interne Notiz <span class="optional">(optional, nur Demo – keine Gesundheitsdaten)</span><textarea name="note" rows="2" maxlength="240" placeholder="Organisatorische Hinweise"></textarea></label>
@@ -77,6 +77,6 @@
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="../app.js?v=googlemaps-1"></script>
+  <script type="module" src="../app.js?v=maptiler-2"></script>
 </body>
 </html>
