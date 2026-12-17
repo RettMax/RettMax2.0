@@ -175,3 +175,12 @@ button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!im
 
 /* Leitstelle: show pickup and destination on separate, wrapping lines. */
 .job-card-main{display:grid;gap:5px;min-width:0}.job-card-main small.job-card-address{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;margin-top:0}.job-card-address b{color:#526b85;font-weight:700}
+
+/* Individuelle, dezente Farben für jeden Fahrzeugstatus */
+.vehicle-status-number.status-code-1,.vehicle-status-option[data-set-vehicle-status="1"]>strong,.vehicle-status-option[data-vehicle-status="1"]>strong{background:#fff4cc;color:#946200;border:1px solid #f0d98a}
+.vehicle-status-number.status-code-2,.vehicle-status-option[data-set-vehicle-status="2"]>strong,.vehicle-status-option[data-vehicle-status="2"]>strong{background:#dcf5e7;color:#187348;border:1px solid #a9dfbf}
+.vehicle-status-number.status-code-3,.vehicle-status-option[data-set-vehicle-status="3"]>strong,.vehicle-status-option[data-vehicle-status="3"]>strong{background:#dcecff;color:#205f9b;border:1px solid #a9cbed}
+.vehicle-status-option[data-set-vehicle-status="4"]>strong,.vehicle-status-option[data-vehicle-status="4"]>strong{background:#ffe6d5;color:#a64c16;border:1px solid #f2c09e}
+.vehicle-status-option[data-set-vehicle-status="7"]>strong,.vehicle-status-option[data-vehicle-status="7"]>strong{background:#e9e0ff;color:#6842a5;border:1px solid #cbb8f1}
+.vehicle-status-option[data-set-vehicle-status="8"]>strong,.vehicle-status-option[data-vehicle-status="8"]>strong{background:#d9f3f3;color:#167477;border:1px solid #a5dddd}
+.vehicle-status-option.selected{box-shadow:0 0 0 2px currentColor;border-color:currentColor}
