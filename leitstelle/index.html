@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101b2b">
   <title>RettMax 2.0 – Transportmanagement</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="../styles.css?v=remove-stat-descriptions-1">
+  <link rel="stylesheet" href="../styles.css?v=remove-transport-hints-1">
   </head>
 <body>
   <div class="app-shell">
@@ -59,12 +59,12 @@
 
       <section id="page-transport" class="page">
         <div class="page-heading">
-          <div><p class="eyebrow">FAHRZEUGPORTAL</p><h1>Fahrzeugansicht</h1><p class="muted">Demo-Oberfläche für das mobile Fahrzeuggerät.</p></div>
+          <div><p class="eyebrow">FAHRZEUGPORTAL</p><h1>Fahrzeugansicht</h1></div>
           <div class="vehicle-select-wrap"><label for="vehicle-select">Fahrzeugkonto</label><select id="vehicle-select"></select></div>
         </div>
         <div class="vehicle-banner"><div class="vehicle-symbol">▣</div><div><span class="banner-kicker">ANGEMELDETES FAHRZEUGKONTO</span><h2 id="selected-vehicle-name">KTW 1</h2><p id="selected-vehicle-meta">Demo-Unternehmen · Fahrzeuggerät verbunden</p></div><span class="connected"><i></i> Verbunden</span></div>
         <div class="crew-panel panel"><div class="panel-heading"><div><h2>Besatzung</h2><p>Persönliche Anmeldung wird im Prototyp simuliert.</p></div><span class="subtle-tag">Demo</span></div><div class="crew-row"><div class="crew-avatar">MM</div><div class="crew-info"><strong id="crew-one">Max Muster</strong><small>Fahrer · Demo-Mitarbeiter</small></div><span class="crew-state">Angemeldet</span><button class="small-outline" id="crew-toggle">Besatzung wechseln</button></div></div>
-        <div class="mobile-jobs-heading"><div><h2>Zugewiesene Transporte</h2><p class="muted">Aufträge, die diesem Fahrzeug zugewiesen wurden.</p></div><span class="subtle-tag" id="vehicle-job-count">0 Aufträge</span></div>
+        <div class="mobile-jobs-heading"><div><h2>Zugewiesene Transporte</h2></div><span class="subtle-tag" id="vehicle-job-count">0 Aufträge</span></div>
         <div id="vehicle-jobs" class="vehicle-jobs"></div>
         <p class="disclaimer">Die Anmeldung und Synchronisierung sind hier nur simuliert. Fahrzeug- und Mitarbeiterkonten werden später über Firebase oder ein anderes Backend abgesichert.</p>
       </section>
@@ -100,6 +100,6 @@
   <dialog id="detail-dialog" class="modal detail-modal"><div class="detail-content"><div class="modal-heading"><div><p class="eyebrow">AUFTRAGSDETAILS</p><h2 id="detail-reference">Auftrag</h2></div><button type="button" class="close-btn" id="close-detail" aria-label="Schließen">×</button></div><div class="detail-route" id="detail-route"></div><div class="detail-facts"><div><small>Abholzeit</small><strong id="detail-time"></strong></div><div><small>Terminzeit</small><strong id="detail-appointment"></strong></div><div><small>Aktuelles Fahrzeug</small><strong id="detail-vehicle"></strong></div></div><div class="detail-note" id="detail-note"></div><div id="dispatch-controls"><label class="dispatch-label">Fahrzeug für diesen Auftrag auswählen<select id="dispatch-select"><option value="">Fahrzeug auswählen …</option></select></label><button id="hold-dispatch" class="hold-dispatch" disabled><span class="hold-progress"></span><span class="hold-label">Fahrzeug auswählen</span></button></div><div id="trash-action"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-detail">Schließen</button></div></div></dialog>
   <dialog id="vehicle-job-dialog" class="modal vehicle-job-detail-modal"><div class="detail-content"><div class="modal-heading"><div><p class="eyebrow">TRANSPORTAUFTRAG</p><h2 id="vehicle-detail-reference">Auftrag</h2></div><button type="button" class="close-btn" data-close-vehicle-detail aria-label="Schließen">×</button></div><div class="vehicle-detail-grid"><div><small>Abholung</small><strong id="vehicle-detail-pickup"></strong></div><div><small>Ziel</small><strong id="vehicle-detail-destination"></strong></div><div><small>Abholzeit</small><strong id="vehicle-detail-pickup-time"></strong></div><div><small>Terminzeit</small><strong id="vehicle-detail-appointment"></strong></div><div><small>Transportart</small><strong id="vehicle-detail-type"></strong></div><div><small>Zusatzanforderungen</small><strong id="vehicle-detail-options"></strong></div></div><div id="vehicle-detail-note" class="detail-note"></div><div id="vehicle-detail-map" class="vehicle-detail-map" aria-label="Karte der Abholadresse"></div><div id="vehicle-detail-action" class="modal-actions"></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close-vehicle-detail>Schließen</button></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="../app.js?v=remove-stat-descriptions-1"></script>
+  <script type="module" src="../app.js?v=remove-transport-hints-1"></script>
 </body>
 </html>
