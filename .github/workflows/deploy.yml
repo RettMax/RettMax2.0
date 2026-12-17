@@ -1,0 +1,43 @@
+name: Deploy RettMax 2.0
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Firebase config
+        env:
+          FIREBASE_API: ${{ secrets.FIREBASE_API }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          if (!process.env.FIREBASE_API) throw new Error('Missing GitHub secret FIREBASE_API');
+          const config = JSON.parse(process.env.FIREBASE_API);
+          for (const key of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']) {
+            if (!config[key]) throw new Error('FIREBASE_API missing ' + key);
+          }
+          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(config) + ';\\n');
+          NODE
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
