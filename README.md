@@ -1,45 +1,30 @@
-# RettMax 2.0 – Prototyp
+# RettMax 2.0 – Firebase-Prototyp
 
-Ein statischer Frontend-Prototyp mit getrennten URL-Routen für Leitstelle und Fahrzeugansicht.
+## GitHub Secret FIREBASE_API
+Der Secret-Wert muss gültiges JSON sein:
+```json
+{
+  "apiKey": "…",
+  "authDomain": "…",
+  "projectId": "…",
+  "storageBucket": "…",
+  "messagingSenderId": "…",
+  "appId": "…",
+  "measurementId": "…"
+}
+```
+GitHub Actions erzeugt daraus beim Deployment `firebase-config.js`. Die Firebase-Web-Konfiguration ist im ausgelieferten Browsercode sichtbar; der API-Key ist kein Datenbankpasswort. Schutz erfolgt über Authentication und Firestore-Regeln.
 
-## Routen
+## Firebase vorbereiten
+1. Firebase Console → Authentication → Sign-in method → **Anonymous** aktivieren.
+2. Firestore Database erstellen.
+3. Inhalt von `firestore.rules` im Firestore-Bereich Rules veröffentlichen.
+4. GitHub Repository Settings → Secrets and variables → Actions: Secret `FIREBASE_API` prüfen.
+5. GitHub Repository Settings → Pages → Build and deployment: Source **GitHub Actions** wählen.
+6. Workflow **Deploy RettMax 2.0** ausführen lassen.
 
-- /leitstelle/ – Leitstellen-Dashboard
-- /transport/ – mobile Fahrzeugansicht
-- / – leitet standardmäßig zur Leitstelle weiter
+## Test
+Zwei Browserfenster öffnen. In `/leitstelle/` einen fiktiven Auftrag erstellen und KTW 1 zuweisen. In `/transport/` KTW 1 auswählen. Auftrag und Statusänderungen sollten live synchronisiert werden.
 
-Bei GitHub Pages im Projekt-Repository lautet die Testadresse zunächst:
-- https://rettmax.github.io/RettMax2.0/leitstelle/
-- https://rettmax.github.io/RettMax2.0/transport/
-Mit einer später verbundenen eigenen Domain sind die gewünschten Adressen https://rettmax.de/leitstelle/ und https://rettmax.de/transport/ möglich.
-
-## Enthalten
-
-- Fahrzeugübersicht mit Demo-Status
-- Transporte anlegen und einem Fahrzeug zuweisen
-- Aufträge in der Fahrzeugansicht anzeigen
-- Fahrtstatus von „Zugewiesen“ über „Unterwegs“ bis „Abgeschlossen“ ändern
-- Suche und Statusfilter für die Transportübersicht
-- Responsive Darstellung für Desktop, Tablet und Smartphone
-
-## GitHub Pages aktivieren
-
-1. Repository Settings → Pages öffnen.
-2. Unter Build and deployment die Quelle Deploy from a branch auswählen.
-3. Branch main und Ordner /(root) auswählen und speichern.
-4. Nach dem Deployment die oben genannten Routen öffnen.
-
-## Wichtige Grenzen des Prototyps
-
-- Alle Daten sind fiktiv und liegen nur im Arbeitsspeicher des jeweiligen Browser-Tabs.
-- Es gibt noch keine echte Anmeldung, keine Benutzer- oder Fahrzeugkonten und keine Synchronisierung zwischen Geräten.
-- Es gibt noch keine Firebase-/Cloudflare-Anbindung, keine Verschlüsselungsarchitektur und keine produktive Zugriffskontrolle.
-- **Keine echten Patienten-, Gesundheits- oder sonstigen personenbezogenen Daten eingeben.**
-
-## Geplante nächste Ausbaustufe
-
-1. Datenmodell und Mandantentrennung festlegen.
-2. Firebase Authentication für Disponenten und persönliche Mitarbeiterkonten integrieren.
-3. Fahrzeugkonten mit Gerätebindung und widerrufbaren Gerätetokens umsetzen.
-4. Auftragsübermittlung und Statusänderungen über Firestore oder eine geeignete API synchronisieren.
-5. Firestore Security Rules, serverseitige Validierung, Audit-Log und Datenschutzkonzept ergänzen.
+## Sicherheitsgrenze
+Ausschließlich mit fiktiven Testdaten verwenden. Die temporären Firestore-Regeln erlauben jedem Besucher mit anonymer Anmeldung Zugriff auf den gemeinsamen Demo-Mandanten. Es gibt noch keine Unternehmensauthentifizierung, echte Mandantentrennung, Rollen, Auditierung oder produktive Zugriffskontrolle. Niemals echte Patienten-, Gesundheits- oder Transportdaten eintragen.
