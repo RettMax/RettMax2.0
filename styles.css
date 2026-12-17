@@ -143,3 +143,22 @@ button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!im
 .vehicle-detail-map-wrap{position:relative}
 .vehicle-detail-navigation{position:absolute;left:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:8px;background:#fff;color:#205f99;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 2px 12px #10243a35}
 .vehicle-detail-navigation:hover{background:#edf5fc}
+
+/* Reversible deletion workflow in dispatch overview */
+.trash-column{margin-top:14px;border:1px solid #ead6d6;background:#fff;border-radius:10px;overflow:hidden}
+.trash-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border:0;background:#fff7f7;color:#8f2929;font:700 13px inherit;text-align:left;cursor:pointer}
+.trash-toggle>span{display:flex;align-items:center;gap:9px}
+.trash-toggle b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:20px;background:#f5e1e1;color:#9b3030;font-size:11px}
+.trash-icon{font-size:17px}
+.trash-list{padding:12px;max-height:380px;overflow:auto;border-top:1px solid #f0dddd}
+.trash-status{background:#fce8e8!important;color:#a52d2d!important}
+#dispatch-controls[hidden],#trash-panel[hidden]{display:none!important}
+#trash-action{margin-top:13px}
+.hold-trash-action{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:54px;padding:15px 18px;border:0;border-radius:9px;color:#fff;font:700 13px inherit;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold-trash-action.move-to-trash{background:#c43b3b}
+.hold-trash-action.permanent-delete{background:#8f1717}
+.hold-trash-action .hold-progress{position:absolute;z-index:0;inset:0;display:block;background:#f28a8a;opacity:.9;transform:scaleX(0);transform-origin:left center;pointer-events:none}
+.hold-trash-action.permanent-delete .hold-progress{background:#e66b6b}
+.hold-trash-action.holding .hold-progress{transform:scaleX(1);transition:transform 1.3s linear}
+.hold-trash-action .hold-label{position:relative;z-index:1;pointer-events:none}
+.hold-trash-action:disabled{opacity:.65;cursor:wait}
