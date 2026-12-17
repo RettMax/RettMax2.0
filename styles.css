@@ -184,3 +184,7 @@ button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!im
 .vehicle-status-option[data-set-vehicle-status="7"]>strong,.vehicle-status-option[data-vehicle-status="7"]>strong{background:#e9e0ff;color:#6842a5;border:1px solid #cbb8f1}
 .vehicle-status-option[data-set-vehicle-status="8"]>strong,.vehicle-status-option[data-vehicle-status="8"]>strong{background:#d9f3f3;color:#167477;border:1px solid #a5dddd}
 .vehicle-status-option.selected{box-shadow:0 0 0 2px currentColor;border-color:currentColor}
+
+.vehicle-status-number.status-code-4{background:#ffe6d5;color:#a64c16;border:1px solid #f2c09e}
+.vehicle-status-number.status-code-7{background:#e9e0ff;color:#6842a5;border:1px solid #cbb8f1}
+.vehicle-status-number.status-code-8{background:#d9f3f3;color:#167477;border:1px solid #a5dddd}
