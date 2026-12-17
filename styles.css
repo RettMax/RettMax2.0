@@ -77,3 +77,7 @@
 .location-swap-row>.address-field:first-child{grid-column:1!important;grid-row:1!important;}
 .location-swap-row>.swap-locations{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;grid-column:2!important;grid-row:1!important;align-self:start!important;justify-self:center!important;transform:none!important;margin:26px 0 0!important;width:38px!important;min-width:38px!important;height:38px!important;padding:0!important;}
 .location-swap-row>.address-field:last-child{grid-column:3!important;grid-row:1!important;}
+
+
+/* Final vertical correction: 26px included the label offset twice; align button with input center. */
+.location-swap-row>.swap-locations{margin:15px 0 0!important;}
