@@ -117,3 +117,8 @@ button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!im
 #vehicle-detail-action .hold-job-action.holding .hold-progress{transform:scaleX(1)!important;transition:transform 1.3s linear!important}
 #vehicle-detail-action .hold-job-action .hold-label{position:relative!important;z-index:1!important;display:block!important;width:100%!important;margin:0!important;padding:0!important;color:#fff!important;font-size:15px!important;font-weight:800!important;line-height:1.2!important;text-align:center!important;white-space:normal!important;pointer-events:none!important}
 #vehicle-detail-action .hold-job-action .hold-subtext{display:none!important}
+
+/* Vehicle status overview: list all operational stages vertically for mobile readability. */
+.vehicle-status-options{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+.vehicle-status-option{width:100%;min-height:62px;justify-content:flex-start}
+.vehicle-status-option .lock-mark{margin-left:auto}
