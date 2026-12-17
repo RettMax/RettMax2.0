@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101b2b">
   <title>RettMax 2.0 – Transportmanagement</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="../styles.css?v=clean-dispatch-headings-1">
+  <link rel="stylesheet" href="../styles.css?v=remove-stat-descriptions-1">
   </head>
 <body>
   <div class="app-shell">
@@ -33,14 +33,14 @@
           <button class="primary-btn" id="new-job-btn">＋ Neuer Auftrag</button>
         </div>
         <div class="stat-grid">
-          <article class="stat-card"><span>Fahrzeuge gesamt</span><strong id="stat-total">0</strong><small>Im Fuhrpark</small></article>
-          <article class="stat-card"><span>Verfügbar</span><strong id="stat-ready">0</strong><small class="green-text">Einsatzbereit</small></article>
-          <article class="stat-card"><span>Aktive Transporte</span><strong id="stat-active">0</strong><small>In Bearbeitung</small></article>
-          <article class="stat-card"><span>Offene Aufträge</span><strong id="stat-open">0</strong><small>Warten auf Zuweisung</small></article>
+          <article class="stat-card"><span>Fahrzeuge gesamt</span><strong id="stat-total">0</strong></article>
+          <article class="stat-card"><span>Verfügbar</span><strong id="stat-ready">0</strong></article>
+          <article class="stat-card"><span>Aktive Transporte</span><strong id="stat-active">0</strong></article>
+          <article class="stat-card"><span>Offene Aufträge</span><strong id="stat-open">0</strong></article>
         </div>
         <div class="content-grid">
           <section class="panel vehicles-panel">
-            <div class="panel-heading"><div><h2>Fahrzeugübersicht</h2><p>Live-Status der registrierten Fahrzeugkonten</p></div><span class="subtle-tag">4 Fahrzeuge</span></div>
+            <div class="panel-heading"><div><h2>Fahrzeugübersicht</h2></div><span class="subtle-tag">4 Fahrzeuge</span></div>
             <div id="vehicle-list" class="vehicle-list"></div>
           </section>
           
@@ -100,6 +100,6 @@
   <dialog id="detail-dialog" class="modal detail-modal"><div class="detail-content"><div class="modal-heading"><div><p class="eyebrow">AUFTRAGSDETAILS</p><h2 id="detail-reference">Auftrag</h2></div><button type="button" class="close-btn" id="close-detail" aria-label="Schließen">×</button></div><div class="detail-route" id="detail-route"></div><div class="detail-facts"><div><small>Abholzeit</small><strong id="detail-time"></strong></div><div><small>Terminzeit</small><strong id="detail-appointment"></strong></div><div><small>Aktuelles Fahrzeug</small><strong id="detail-vehicle"></strong></div></div><div class="detail-note" id="detail-note"></div><div id="dispatch-controls"><label class="dispatch-label">Fahrzeug für diesen Auftrag auswählen<select id="dispatch-select"><option value="">Fahrzeug auswählen …</option></select></label><button id="hold-dispatch" class="hold-dispatch" disabled><span class="hold-progress"></span><span class="hold-label">Fahrzeug auswählen</span></button></div><div id="trash-action"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-detail">Schließen</button></div></div></dialog>
   <dialog id="vehicle-job-dialog" class="modal vehicle-job-detail-modal"><div class="detail-content"><div class="modal-heading"><div><p class="eyebrow">TRANSPORTAUFTRAG</p><h2 id="vehicle-detail-reference">Auftrag</h2></div><button type="button" class="close-btn" data-close-vehicle-detail aria-label="Schließen">×</button></div><div class="vehicle-detail-grid"><div><small>Abholung</small><strong id="vehicle-detail-pickup"></strong></div><div><small>Ziel</small><strong id="vehicle-detail-destination"></strong></div><div><small>Abholzeit</small><strong id="vehicle-detail-pickup-time"></strong></div><div><small>Terminzeit</small><strong id="vehicle-detail-appointment"></strong></div><div><small>Transportart</small><strong id="vehicle-detail-type"></strong></div><div><small>Zusatzanforderungen</small><strong id="vehicle-detail-options"></strong></div></div><div id="vehicle-detail-note" class="detail-note"></div><div id="vehicle-detail-map" class="vehicle-detail-map" aria-label="Karte der Abholadresse"></div><div id="vehicle-detail-action" class="modal-actions"></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close-vehicle-detail>Schließen</button></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="../app.js?v=clean-dispatch-headings-1"></script>
+  <script type="module" src="../app.js?v=remove-stat-descriptions-1"></script>
 </body>
 </html>
