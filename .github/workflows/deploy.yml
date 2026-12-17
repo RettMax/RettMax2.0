@@ -47,6 +47,19 @@ jobs:
           NODE
           test -s firebase-config.js
           node --check firebase-config.js
+      - name: Generate MapTiler configuration
+        env:
+          MAPTILER_API: ${{ secrets.MAPTILER_API }}
+        run: |
+          set -euo pipefail
+          test -n "$MAPTILER_API" || { echo 'MAPTILER_API secret is missing'; exit 1; }
+          node <<'NODE'
+          const fs = require('fs');
+          const key = process.env.MAPTILER_API.trim();
+          fs.writeFileSync('maptiler-config.js', 'export const maptilerApiKey = ' + JSON.stringify(key) + ';' + String.fromCharCode(10));
+          NODE
+          test -s maptiler-config.js
+          node --check maptiler-config.js
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

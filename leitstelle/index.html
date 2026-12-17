@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#101b2b">
   <title>RettMax 2.0 – Transportmanagement</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
 </head>
 <body>
   <div class="app-shell">
@@ -42,10 +43,7 @@
             <div class="panel-heading"><div><h2>Fahrzeugübersicht</h2><p>Live-Status der registrierten Fahrzeugkonten</p></div><span class="subtle-tag">4 Fahrzeuge</span></div>
             <div id="vehicle-list" class="vehicle-list"></div>
           </section>
-          <section class="panel activity-panel">
-            <div class="panel-heading"><div><h2>Auftragslage</h2><p>Aktuelle Aufträge</p></div><button class="text-btn" id="show-all-jobs">Alle anzeigen →</button></div>
-            <div id="dispatch-jobs" class="dispatch-jobs"></div>
-          </section>
+          
         </div>
         <section class="orders-board">
           <div class="orders-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Auftragsübersicht</h2><p class="muted">Aufträge nach Status getrennt und nach Abholzeit sortiert. Auftrag öffnen, Fahrzeug auswählen und durch Gedrückthalten senden.</p></div><span class="subtle-tag" id="vehicle-count-label">Fahrzeuge</span></div>
@@ -74,16 +72,16 @@
 
   <dialog id="job-dialog" class="modal">
     <form id="job-form" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Transport anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Auftrag anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
       <label>Auftrag / Referenz<input name="reference" placeholder="z. B. Auftrag 1048" required maxlength="40"></label>
-      <div class="form-row"><label>Abholort<input name="pickup" placeholder="Abholadresse" required maxlength="100"></label><label>Zielort<input name="destination" placeholder="Zieladresse" required maxlength="100"></label></div>
-      <div class="form-row"><label>Abholzeit<input name="time" type="time" value="09:30" required></label><label>Fahrzeug<select id="assign-vehicle" disabled><option value="">Wird später zugewiesen</option></select></label></div>
+      <div class="form-row location-swap-row"><div class="address-field"><label>Abholort<input id="job-pickup" data-address-input="pickup" name="pickup" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="pickup"></div><div class="address-map" data-map="pickup" aria-label="Karten-Vorschau Abholort"></div></div><button type="button" id="swap-locations" class="swap-locations" aria-label="Abholort und Zielort tauschen" title="Abholort und Zielort tauschen">↕ Tauschen</button><div class="address-field"><label>Zielort<input id="job-destination" data-address-input="destination" name="destination" placeholder="Adresse eingeben …" required maxlength="160" autocomplete="off"></label><div class="address-suggestions" data-suggestions="destination"></div><div class="address-map" data-map="destination" aria-label="Karten-Vorschau Zielort"></div></div></div>
+      <label>Abholzeit<input name="time" type="time" value="09:30" required></label>
       <label>Interne Notiz <span class="optional">(optional, nur Demo – keine Gesundheitsdaten)</span><textarea name="note" rows="2" maxlength="240" placeholder="Organisatorische Hinweise"></textarea></label>
       <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Abbrechen</button><button type="submit" class="primary-btn">Auftrag erstellen</button></div>
     </form>
   </dialog>
   <dialog id="detail-dialog" class="modal detail-modal"><div class="detail-content"><div class="modal-heading"><div><p class="eyebrow">AUFTRAGSDETAILS</p><h2 id="detail-reference">Auftrag</h2></div><button type="button" class="close-btn" id="close-detail" aria-label="Schließen">×</button></div><div class="detail-route" id="detail-route"></div><div class="detail-facts"><div><small>Abholzeit</small><strong id="detail-time"></strong></div><div><small>Aktuelles Fahrzeug</small><strong id="detail-vehicle"></strong></div></div><div class="detail-note" id="detail-note"></div><label class="dispatch-label">Fahrzeug für diesen Auftrag auswählen<select id="dispatch-select"><option value="">Fahrzeug auswählen …</option></select></label><p class="hold-hint">Zum Senden den Button etwa 1,3 Sekunden gedrückt halten.</p><button id="hold-dispatch" class="hold-dispatch" disabled><span class="hold-progress"></span><span class="hold-label">Fahrzeug auswählen</span></button><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-detail">Schließen</button></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="../app.js?v=firebase-1"></script>
+  <script type="module" src="../app.js?v=maptiler-3"></script>
 </body>
 </html>
