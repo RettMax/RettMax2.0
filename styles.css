@@ -82,7 +82,7 @@
 /* Final vertical correction: 26px included the label offset twice; align button with input center. */
 .location-swap-row>.swap-locations{margin:15px 0 0!important;}
 
-.vehicle-job-card{display:block;width:100%;text-align:left;color:inherit;background:#fff;border:1px solid var(--line);cursor:pointer;padding:15px;border-radius:9px;font:inherit}.vehicle-job-card:hover{border-color:#8ab2d7;box-shadow:0 2px 8px #1e568515}.vehicle-job-open{display:block;margin-top:12px;color:#286ba7;font-size:11px;font-weight:700}.vehicle-job-detail-modal{width:min(680px,calc(100vw - 28px))}.vehicle-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.vehicle-detail-grid>div{display:grid;gap:5px}.vehicle-detail-grid small{font-size:10px;color:#8994a3}.vehicle-detail-grid strong{font-size:13px;color:#25354a;overflow-wrap:anywhere}.vehicle-detail-map{height:260px;min-height:220px;border-radius:9px;overflow:hidden;background:#edf1f5;margin:18px 0}.vehicle-detail-map .address-map-pin{width:32px;height:42px}.vehicle-detail-map .address-map-pin svg{width:32px;height:42px}@media(max-width:560px){.vehicle-detail-grid{grid-template-columns:1fr}}
+.vehicle-job-card{display:block;width:100%;text-align:left;color:inherit;background:#fff;border:1px solid var(--line);cursor:pointer;padding:15px;border-radius:9px;font:inherit}.vehicle-job-card:hover{border-color:#8ab2d7;box-shadow:0 2px 8px #1e568515}.vehicle-job-open{display:block;margin-top:12px;color:#286ba7;font-size:11px;font-weight:700}.vehicle-job-detail-modal{width:min(680px,calc(100vw - 28px))}.vehicle-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}.vehicle-detail-grid>div{display:grid;gap:5px}.vehicle-detail-grid small{font-size:10px;color:#8994a3}.vehicle-detail-grid strong{font-size:13px;color:#25354a;overflow-wrap:anywhere}.vehicle-detail-map{height:260px;min-height:220px;border-radius:9px;overflow:hidden;background:#edf1f5;margin:18px 0}@media(max-width:560px){.vehicle-detail-grid{grid-template-columns:1fr}}
 
 /* Long-press controls for each step of the vehicle transport workflow. */
 .hold-job-action{position:relative;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;isolation:isolate;touch-action:pan-y}
@@ -127,7 +127,7 @@ button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!im
 .vehicle-job-card .vehicle-job-current-status{display:inline-flex;align-items:center;justify-content:center;max-width:58%;padding:7px 10px;border-radius:8px;background:#e6f2ff;color:#145b91;border:1px solid #b9d8f2;font-size:11px;font-weight:850;line-height:1.25;text-align:center;white-space:normal}
 .vehicle-job-card .vehicle-job-current-status.is-active{background:#dceeff;color:#104f83;border-color:#8fc2eb;box-shadow:inset 0 0 0 1px #ffffff80}
 .vehicle-job-card .vehicle-job-current-status.is-assigned{background:#fff4df;color:#94600d;border-color:#f0d7a4}
-.vehicle-detail-map .address-map-pin{z-index:1000!important;width:38px!important;height:48px!important;pointer-events:none!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))!important}
+
 .vehicle-job-detail-map .address-map-pin svg{display:block!important;width:100%!important;height:100%!important}
 .map-error-note{position:absolute;left:8px;bottom:8px;z-index:20;padding:5px 7px;background:#fff;color:#5e6876;border-radius:5px;font-size:10px}
 
