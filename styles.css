@@ -135,3 +135,11 @@ button.hold-job-action .hold-subtext{font-size:10px!important;font-weight:600!im
 .vehicle-job-card .vehicle-job-current-status{background:#2467a8!important;color:#fff!important;border:1px solid #2467a8!important;box-shadow:none!important;font-size:10px!important;font-weight:700!important;padding:6px 9px!important;border-radius:7px!important}
 .vehicle-job-card .vehicle-job-current-status.is-active{background:#2467a8!important;color:#fff!important;border-color:#2467a8!important}
 .vehicle-job-card .vehicle-job-current-status.is-assigned{background:#fff4df!important;color:#94600d!important;border-color:#f0d7a4!important}
+
+/* Selectable pickup/destination in vehicle order details */
+.vehicle-detail-grid .detail-location-select{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #dfe5eb;border-radius:7px;background:#f7f9fb;color:#29384c;text-align:left;font:600 12px/1.4 inherit;cursor:pointer;overflow-wrap:anywhere}
+.vehicle-detail-grid .detail-location-select.active{background:#2467a8;border-color:#2467a8;color:#fff}
+.vehicle-detail-grid .detail-location-select:focus-visible{outline:2px solid #72a9dc;outline-offset:2px}
+.vehicle-detail-map-wrap{position:relative}
+.vehicle-detail-navigation{position:absolute;left:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:8px;background:#fff;color:#205f99;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 2px 12px #10243a35}
+.vehicle-detail-navigation:hover{background:#edf5fc}
