@@ -48,7 +48,7 @@
           </section>
         </div>
         <section class="panel table-panel">
-          <div class="panel-heading"><div><h2>Transportübersicht</h2><p>Aufträge dieses Unternehmens</p></div><div class="table-actions"><input id="job-search" class="search-input" placeholder="Auftrag suchen …" aria-label="Aufträge suchen"><select id="job-filter" aria-label="Aufträge filtern"><option value="all">Alle Status</option><option value="offen">Offen</option><option value="zugewiesen">Zugewiesen</option><option value="unterwegs">Unterwegs</option><option value="abgeschlossen">Abgeschlossen</option></select></div></div>
+          <div class="panel-heading"><div><h2>Auftragsübersicht</h2><p>Aufträge dieses Unternehmens</p></div><div class="table-actions"><input id="job-search" class="search-input" placeholder="Auftrag suchen …" aria-label="Aufträge suchen"><select id="job-filter" aria-label="Aufträge filtern"><option value="all">Alle Status</option><option value="offen">Offen</option><option value="zugewiesen">Zugewiesen</option><option value="unterwegs">Unterwegs</option><option value="abgeschlossen">Abgeschlossen</option></select></div></div>
           <div class="table-wrap"><table><thead><tr><th>AUFTRAG</th><th>ABHOLUNG</th><th>ZIEL</th><th>FAHRZEUG</th><th>STATUS</th><th></th></tr></thead><tbody id="jobs-table"></tbody></table></div>
         </section>
         <p class="disclaimer">Prototyp mit ausschließlich fiktiven Beispieldaten. Keine echten Patientendaten eingeben.</p>
@@ -61,7 +61,7 @@
         </div>
         <div class="vehicle-banner"><div class="vehicle-symbol">▣</div><div><span class="banner-kicker">ANGEMELDETES FAHRZEUGKONTO</span><h2 id="selected-vehicle-name">KTW 1</h2><p id="selected-vehicle-meta">Demo-Unternehmen · Fahrzeuggerät verbunden</p></div><span class="connected"><i></i> Verbunden</span></div>
         <div class="crew-panel panel"><div class="panel-heading"><div><h2>Besatzung</h2><p>Persönliche Anmeldung wird im Prototyp simuliert.</p></div><span class="subtle-tag">Demo</span></div><div class="crew-row"><div class="crew-avatar">MM</div><div class="crew-info"><strong id="crew-one">Max Muster</strong><small>Fahrer · Demo-Mitarbeiter</small></div><span class="crew-state">Angemeldet</span><button class="small-outline" id="crew-toggle">Besatzung wechseln</button></div></div>
-        <div class="mobile-jobs-heading"><div><h2>Zugewiesene Transporte</h2><p class="muted">Aufträge, die diesem Fahrzeug zugewiesen wurden.</p></div><span class="subtle-tag" id="vehicle-job-count">0 Aufträge</span></div>
+        <div class="mobile-jobs-heading"><div><h2>Zugewiesene Aufträge</h2><p class="muted">Aufträge, die diesem Fahrzeug zugewiesen wurden.</p></div><span class="subtle-tag" id="vehicle-job-count">0 Aufträge</span></div>
         <div id="vehicle-jobs" class="vehicle-jobs"></div>
         <p class="disclaimer">Die Anmeldung und Synchronisierung sind hier nur simuliert. Fahrzeug- und Mitarbeiterkonten werden später über Firebase oder ein anderes Backend abgesichert.</p>
       </section>
@@ -70,12 +70,12 @@
 
   <dialog id="job-dialog" class="modal">
     <form id="job-form" method="dialog">
-      <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Transport anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">DISPOSITION</p><h2>Neuen Auftrag anlegen</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Schließen">×</button></div>
       <label>Auftrag / Referenz<input name="reference" placeholder="z. B. Auftrag 1048" required maxlength="40"></label>
       <div class="form-row"><label>Abholort<input name="pickup" placeholder="Abholadresse" required maxlength="100"></label><label>Zielort<input name="destination" placeholder="Zieladresse" required maxlength="100"></label></div>
       <div class="form-row"><label>Abholzeit<input name="time" type="time" value="09:30" required></label><label>Fahrzeug<select name="vehicle" id="assign-vehicle"><option value="">Noch nicht zuweisen</option></select></label></div>
       <label>Interne Notiz <span class="optional">(optional, nur Demo – keine Gesundheitsdaten)</span><textarea name="note" rows="2" maxlength="240" placeholder="Organisatorische Hinweise"></textarea></label>
-      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Abbrechen</button><button type="submit" class="primary-btn">Transport erstellen</button></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Abbrechen</button><button type="submit" class="primary-btn">Auftrag erstellen</button></div>
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
