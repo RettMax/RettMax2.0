@@ -21,22 +21,19 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('fs');
-          if (!process.env.FIREBASE_API) throw new Error('Missing GitHub secret FIREBASE_API');
-          // Firebase config was entered as a JS-style object. Accept strict JSON
-          // and the unquoted-key form copied from Firebase examples.
-          const raw = process.env.FIREBASE_API.trim();
-          let config;
-          try {
-            config = JSON.parse(raw);
-          } catch {
-            const normalized = raw
-              .replace(/([{,\\s])(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId)\\s*:/g, '$1"$2":')
-              .replace(/'/g, '"')
-              .replace(/,\\s*}/g, '}');
-            config = JSON.parse(normalized);
-          }
+          const raw = (process.env.FIREBASE_API || '').trim();
+          if (!raw) throw new Error('Missing GitHub secret FIREBASE_API');
+
+          // This parser intentionally supports the documented plain object
+          // literal with quoted OR unquoted keys and double-quoted string values.
+          const config = {};
+          const body = raw.replace(/^\\s*\\{/, '').replace(/\\}\\s*$/, '');
+          const pairPattern = /(?:^|,)\\s*["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId)["']?\\s*:\s*"([^"]*)"\\s*(?=,|$)/g;
+          let match;
+          while ((match = pairPattern.exec(body)) !== null) config[match[1]] = match[2];
+
           for (const key of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']) {
-            if (typeof config[key] !== 'string' || !config[key]) throw new Error('FIREBASE_API missing ' + key);
+            if (!config[key]) throw new Error('FIREBASE_API is malformed or missing ' + key + '. Use { apiKey: "value", ... } or valid JSON.');
           }
           fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(config) + ';\\n');
           NODE
